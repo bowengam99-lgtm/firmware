@@ -5,6 +5,9 @@
 
 MainMenu::MainMenu() {
     _menuItems = {
+#if defined(WATCH_HOME)
+        &homeMenu,
+#endif
         &wifiMenu,
         &bleMenu,
         &rfMenu,

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash Bruce + Watch Home</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: light dark; --bg:#eeebf5; --fg:#1d1630; --mut:#5b536e; --band:#2b2540; --accent:#7c3aed; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14101f; --fg:#f1eefa; --mut:#aaa2bf; --band:#362f4f; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:460px; margin:0 auto; padding:32px 20px; text-align:center; }
+  h1 { font-size:1.7rem; margin:0 0 4px; }
+  p { color:var(--mut); margin:8px 0; }
+  .watch { width:260px; margin:24px auto; }
+  .band { width:150px; height:54px; margin:0 auto; background:var(--band); }
+  .band.top { border-radius:18px 18px 0 0; }
+  .band.bottom { border-radius:0 0 18px 18px; }
+  .case { position:relative; background:#0c0a12; border:6px solid #6d6783; border-radius:58px; padding:18px; }
+  .case::after { content:""; position:absolute; right:-16px; top:90px; width:10px; height:44px; background:#6d6783; border-radius:0 6px 6px 0; }
+  esp-web-install-button { display:flex; aspect-ratio:1; align-items:center; justify-content:center; color:#fff; }
+  .flash { width:212px; height:212px; border:0; border-radius:36px; background:var(--accent); color:#fff;
+           font:700 2.1rem/1.15 system-ui, sans-serif; cursor:pointer; }
+  .flash:hover { filter:brightness(1.12); }
+  .flash:active { transform:scale(.97); }
+  .flash:focus-visible { outline:4px solid #fff; outline-offset:3px; }
+  ol { text-align:left; padding-left:22px; }
+  li { margin:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bruce + Watch Home</h1>
+  <p>For the LilyGo T-Watch S3 and S3 Plus</p>
+  <div class="watch">
+    <div class="band top"></div>
+    <div class="case">
+      <esp-web-install-button manifest="manifest.json">
+        <button class="flash" slot="activate">Flash<br>my watch</button>
+        <span slot="unsupported">Open this page in Chrome or Edge on a computer to flash.</span>
+        <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+      </esp-web-install-button>
+    </div>
+    <div class="band bottom"></div>
+  </div>
+  <ol>
+    <li>Plug the watch in with a USB data cable.</li>
+    <li>Press the button and pick the watch's port.</li>
+    <li>To keep Bruce's settings, leave <b>Erase device</b> unticked.</li>
+    <li>On first boot, create a 4-digit PIN.</li>
+  </ol>
+  <p>Watch not listed? Switch it off, then hold the crown button while plugging it in.</p>
+  <p>Flashing resets your PIN and step history.</p>
+</main>
+</body>
+</html>

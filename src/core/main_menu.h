@@ -11,6 +11,9 @@
 #include "menu_items/FMMenu.h"
 #include "menu_items/FileMenu.h"
 #include "menu_items/GpsMenu.h"
+#if defined(WATCH_HOME)
+#include "menu_items/HomeMenu.h"
+#endif
 #include "menu_items/IRMenu.h"
 #include "menu_items/LoRaMenu.h"
 #include "menu_items/NRF24.h"
@@ -29,6 +32,9 @@ public:
     ConfigMenu configMenu;
     FMMenu fmMenu;
     GpsMenu gpsMenu;
+#if defined(WATCH_HOME)
+    HomeMenu homeMenu;
+#endif
     IRMenu irMenu;
     NRF24Menu nrf24Menu;
     OthersMenu othersMenu;

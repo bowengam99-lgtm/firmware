@@ -1,0 +1,53 @@
+name: Build T-Watch S3 firmware + web flasher
+
+# Builds Bruce (with the watch home screen) for the LilyGo T-Watch S3 / S3 Plus and publishes:
+#   - the merged firmware as a downloadable workflow artifact
+#   - a click-to-install web flasher on GitHub Pages (Chrome / Edge, over USB)
+# One-time setup: repo Settings -> Pages -> Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - name: Build
+        run: pio run -e lilygo-t-watch-s3
+      - name: Collect files
+        run: |
+          mkdir -p site
+          cp Bruce-lilygo-t-watch-s3.bin site/firmware.bin
+          cp tools/watch/web/index.html site/index.html
+          sed "s/__VERSION__/${GITHUB_SHA::7}/" tools/watch/web/manifest.json > site/manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bruce-lilygo-t-watch-s3
+          path: Bruce-lilygo-t-watch-s3.bin
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

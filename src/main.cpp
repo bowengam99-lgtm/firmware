@@ -1,4 +1,7 @@
 #include "core/main_menu.h"
+#if defined(WATCH_HOME)
+#include "modules/watchhome/watchhome.h"
+#endif
 #include <globals.h>
 
 #include "core/bus_HAL.h"
@@ -567,6 +570,10 @@ void setup() {
     startSerialCommandsHandlerTask(true);
 
     wakeUpScreen();
+#if defined(WATCH_HOME)
+    watchHomeInit(); // step counter + saved settings
+    watchHomeBoot(); // lock screen / first-run PIN, then home screen; "Apps" drops into the Bruce menu
+#endif
     if (bruceConfig.startupApp != "" && !startupApp.startApp(bruceConfig.startupApp)) {
         bruceConfig.setStartupApp("");
     }
